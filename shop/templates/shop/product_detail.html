@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeShop — Mahsulot</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F4EF;
+    --dark: #1A1814;
+    --accent: #C8833B;
+    --accent-light: #F0D4B0;
+    --muted: #8A8279;
+    --white: #FFFFFF;
+    --border: #E8E2DA;
+    --card-bg: #FDFAF6;
+    --success: #2D7A4F;
+    --success-bg: #E8F5EF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); }
+
+  nav {
+    background: var(--white); border-bottom: 1px solid var(--border);
+    padding: 0 3rem; display: flex; align-items: center;
+    justify-content: space-between; height: 70px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--dark); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--dark); }
+  .btn-cart { background: var(--dark); color: var(--white); border: none; padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.8rem; font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+  .btn-cart:hover { background: var(--accent); }
+
+  .breadcrumb {
+    padding: 1.2rem 3rem; max-width: 1300px; margin: 0 auto;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .breadcrumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb .sep { color: var(--border); }
+  .breadcrumb .current { color: var(--dark); font-weight: 500; }
+
+  /* PRODUCT DETAIL */
+  .product-detail {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1rem 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  /* GALLERY */
+  .gallery { }
+  .main-img {
+    background: linear-gradient(135deg, #EDE5DB, #D8CCB8);
+    border-radius: 20px;
+    height: 460px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10rem;
+    position: relative;
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .main-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(transparent, rgba(255,255,255,0.3));
+  }
+  .img-badges {
+    position: absolute;
+    top: 16px; left: 16px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 500;
+    padding: 3px 10px; border-radius: 50px;
+  }
+  .badge-new { background: var(--accent); color: var(--white); }
+  .badge-sale { background: var(--dark); color: var(--white); }
+  .thumbnails {
+    display: flex; gap: 10px;
+  }
+  .thumb {
+    width: 80px; height: 80px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, #EDE5DB, #D8CCB8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .thumb:nth-child(2) { background: linear-gradient(135deg, #D8E8F0, #B8D0E0); }
+  .thumb:nth-child(3) { background: linear-gradient(135deg, #EDE0F0, #D4C0E0); }
+  .thumb:nth-child(4) { background: linear-gradient(135deg, #E8F0E0, #C8D8B0); }
+  .thumb.active { border-color: var(--accent); }
+  .thumb:hover { border-color: var(--muted); }
+
+  /* PRODUCT INFO */
+  .product-info { padding-top: 0.5rem; }
+  .prod-cat-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 0.72rem; font-weight: 500;
+    padding: 4px 12px; border-radius: 50px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 1rem; text-decoration: none;
+  }
+  .prod-cat-tag:hover { opacity: 0.85; }
+  .prod-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700; line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .prod-rating {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+  .stars { color: var(--accent); font-size: 1rem; }
+  .rating-score { font-size: 0.9rem; font-weight: 500; }
+  .rating-count { font-size: 0.82rem; color: var(--muted); }
+  .rating-divider { color: var(--border); }
+
+  .prod-price-block { margin-bottom: 1.5rem; display: flex; align-items: baseline; gap: 12px; }
+  .prod-price { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--dark); }
+  .prod-old-price { font-size: 1.1rem; color: var(--muted); text-decoration: line-through; }
+  .prod-discount {
+    background: #FFE8E8; color: #C03A3A;
+    font-size: 0.78rem; font-weight: 500;
+    padding: 3px 10px; border-radius: 50px;
+  }
+
+  .prod-desc {
+    font-size: 0.95rem; color: var(--muted);
+    line-height: 1.7; margin-bottom: 1.8rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 0;
+  }
+
+  /* VARIANTS */
+  .variant-label {
+    font-size: 0.82rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--muted); margin-bottom: 0.7rem;
+  }
+  .color-options {
+    display: flex; gap: 10px; margin-bottom: 1.5rem;
+  }
+  .color-opt {
+    width: 34px; height: 34px; border-radius: 50%;
+    cursor: pointer; border: 3px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .color-opt.active { border-color: var(--dark); }
+  .color-opt:hover { transform: scale(1.05); }
+
+  .size-options {
+    display: flex; gap: 8px; margin-bottom: 1.8rem; flex-wrap: wrap;
+  }
+  .size-btn {
+    min-width: 48px; height: 40px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    border-radius: 10px;
+    font-size: 0.85rem; font-family: 'DM Sans', sans-serif;
+    color: var(--muted); cursor: pointer;
+    transition: all 0.18s;
+    padding: 0 12px;
+  }
+  .size-btn:hover { border-color: var(--dark); color: var(--dark); }
+  .size-btn.active { background: var(--dark); color: var(--white); border-color: var(--dark); }
+  .size-btn.out { text-decoration: line-through; opacity: 0.4; cursor: not-allowed; }
+
+  /* QUANTITY */
+  .qty-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .qty-label { font-size: 0.82rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .qty-control { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .qty-btn {
+    width: 38px; height: 38px; background: var(--cream);
+    border: none; font-size: 1.1rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; color: var(--dark);
+    transition: background 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qty-btn:hover { background: var(--accent-light); }
+  .qty-num { width: 44px; text-align: center; font-size: 0.95rem; font-weight: 500; }
+
+  /* ACTION BTNS */
+  .action-btns { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+  .btn-buy {
+    flex: 1; background: var(--dark); color: var(--white);
+    border: none; padding: 0.9rem 1.5rem;
+    border-radius: 50px; font-size: 0.95rem;
+    font-weight: 500; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-buy:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-wish {
+    width: 50px; height: 50px;
+    border: 1.5px solid var(--border); background: var(--white);
+    border-radius: 50%; font-size: 1.2rem;
+    cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-wish:hover { border-color: #E05555; color: #E05555; transform: scale(1.05); }
+
+  /* DELIVERY INFO */
+  .delivery-info {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .delivery-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.85rem;
+  }
+  .delivery-icon { font-size: 1.1rem; }
+  .delivery-text strong { font-weight: 500; }
+  .delivery-text span { color: var(--muted); font-size: 0.78rem; }
+
+  /* TABS */
+  .tabs-section {
+    max-width: 1300px; margin: 2rem auto; padding: 0 3rem;
+  }
+  .tabs {
+    display: flex; border-bottom: 2px solid var(--border);
+    margin-bottom: 2rem; gap: 0;
+  }
+  .tab-btn {
+    padding: 0.8rem 1.5rem;
+    border: none; background: transparent;
+    font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+    color: var(--muted); cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px; transition: all 0.2s;
+    font-weight: 500;
+  }
+  .tab-btn.active { color: var(--dark); border-bottom-color: var(--accent); }
+  .tab-btn:hover:not(.active) { color: var(--dark); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeUp 0.3s ease; }
+
+  /* SPECS TABLE */
+  .specs-table { width: 100%; border-collapse: collapse; }
+  .specs-table tr { border-bottom: 1px solid var(--border); }
+  .specs-table td { padding: 0.9rem 1rem; font-size: 0.88rem; }
+  .specs-table td:first-child { color: var(--muted); width: 200px; }
+  .specs-table td:last-child { font-weight: 500; }
+
+  /* REVIEWS */
+  .reviews-header {
+    display: flex; align-items: flex-end; gap: 3rem; margin-bottom: 2rem;
+  }
+  .overall-rating {
+    text-align: center;
+  }
+  .big-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 700; line-height: 1;
+  }
+  .big-stars { font-size: 1.3rem; color: var(--accent); margin: 6px 0; }
+  .total-reviews { font-size: 0.8rem; color: var(--muted); }
+  .rating-bars { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+  .bar-label { width: 20px; color: var(--muted); text-align: right; }
+  .bar-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+  .bar-pct { width: 32px; color: var(--muted); }
+
+  .review-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.2rem; margin-bottom: 1rem;
+  }
+  .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 0.85rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .reviewer-name { font-weight: 500; font-size: 0.9rem; }
+  .review-date { font-size: 0.75rem; color: var(--muted); }
+  .review-stars { color: var(--accent); font-size: 0.9rem; }
+  .review-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-top: 0.5rem; }
+
+  /* RELATED PRODUCTS */
+  .related-section {
+    max-width: 1300px; margin: 3rem auto; padding: 0 3rem 4rem;
+  }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; margin-bottom: 1.5rem; }
+  .section-title span { color: var(--accent); }
+  .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .rel-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    text-decoration: none; color: var(--dark);
+    transition: all 0.22s; display: block;
+  }
+  .rel-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,24,20,0.08); border-color: transparent; }
+  .rel-img { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .rel-info { padding: 0.9rem; }
+  .rel-name { font-size: 0.88rem; font-weight: 500; margin-bottom: 6px; }
+  .rel-price { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-logo">Luxe<span>Shop</span></a>
+  <ul class="nav-links">
+    <li><a href="{% url 'home' %}">Asosiy</a></li>
+    <li><a href="#">Kategoriyalar</a></li>
+    <li><a href="#">Chegirmalar</a></li>
+  </ul>
+  <button class="btn-cart">🛒 Savat (0)</button>
+</nav>
+
+<div class="breadcrumb">
+  <a href="home.html">Asosiy</a>
+  <span class="sep">›</span>
+  <a href="category_detail.html">Kiyimlar</a>
+  <span class="sep">›</span>
+  <span class="current">Premium Cashmere Palto</span>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div class="product-detail">
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="main-img">
+      🧥
+      <div class="img-badges">
+        <span class="badge badge-new">Yangi</span>
+        <span class="badge badge-sale">-20%</span>
+      </div>
+    </div>
+    <div class="thumbnails">
+      <div class="thumb active">🧥</div>
+      <div class="thumb">👔</div>
+      <div class="thumb">🧣</div>
+      <div class="thumb">🎁</div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="product-info">
+    <a href="category_detail.html" class="prod-cat-tag">👗 Kiyimlar › Erkaklar</a>
+    <h1 class="prod-title">Premium Cashmere Palto</h1>
+    <div class="prod-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-score">4.9</span>
+      <span class="rating-divider">·</span>
+      <span class="rating-count">128 ta sharh</span>
+      <span class="rating-divider">·</span>
+      <span class="rating-count" style="color: var(--success);">✓ Stokda</span>
+    </div>
+
+    <div class="prod-price-block">
+      <span class="prod-price">680,000 so'm</span>
+      <span class="prod-old-price">850,000</span>
+      <span class="prod-discount">−20%</span>
+    </div>
+
+    <p class="prod-desc">
+      Yuqori sifatli kashmir junidan tayyorlangan ushbu palto zamonaviy dizayn va ayni paytda klassik uslubni birlashtiradi. Qish mavsumi uchun ideal tanlov. Teri bilan yumshoq, nafas oladigan va uzoq xizmat qiladi.
+    </p>
+
+    <!-- COLORS -->
+    <div class="variant-label">Rang tanlang</div>
+    <div class="color-options">
+      <div class="color-opt active" style="background:#1A1814;" title="Qora"></div>
+      <div class="color-opt" style="background:#8B6F52;" title="Jigarrang"></div>
+      <div class="color-opt" style="background:#C8C0B4;" title="Kulrang"></div>
+      <div class="color-opt" style="background:#2C4A6E;" title="Ko'k"></div>
+      <div class="color-opt" style="background:#6B4C3B;" title="Qo'ng'ir"></div>
+    </div>
+
+    <!-- SIZES -->
+    <div class="variant-label">O'lcham</div>
+    <div class="size-options">
+      <button class="size-btn out">XS</button>
+      <button class="size-btn">S</button>
+      <button class="size-btn active">M</button>
+      <button class="size-btn">L</button>
+      <button class="size-btn">XL</button>
+      <button class="size-btn">XXL</button>
+    </div>
+
+    <!-- QUANTITY -->
+    <div class="qty-row">
+      <span class="qty-label">Miqdor</span>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-num" id="qty">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="action-btns">
+      <button class="btn-buy">🛒 Savatga qo'shish</button>
+      <button class="btn-wish">♡</button>
+    </div>
+
+    <!-- DELIVERY -->
+    <div class="delivery-info">
+      <div class="delivery-item">
+        <span class="delivery-icon">🚚</span>
+        <div class="delivery-text">
+          <strong>Bepul yetkazib berish</strong>
+          <br><span>1–3 ish kuni ichida yetkaziladi</span>
+        </div>
+      </div>
+      <div class="delivery-item">
+        <span class="delivery-icon">🔄</span>
+        <div class="delivery-text">
+          <strong>30 kun qaytarish</strong>
+          <br><span>Muammosiz qaytarish kafolati</span>
+        </div>
+      </div>
+      <div class="delivery-item">
+        <span class="delivery-icon">🛡️</span>
+        <div class="delivery-text">
+          <strong>Mahsulot kafolati</strong>
+          <br><span>1 yil ishlab chiqaruvchi kafolati</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TABS -->
+<div class="tabs-section">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('specs', this)">Xususiyatlar</button>
+    <button class="tab-btn" onclick="showTab('reviews', this)">Sharhlar (128)</button>
+    <button class="tab-btn" onclick="showTab('delivery', this)">Yetkazib berish</button>
+  </div>
+
+  <div id="tab-specs" class="tab-content active">
+    <table class="specs-table">
+      <tr><td>Brend</td><td>LuxeCashmere</td></tr>
+      <tr><td>Material</td><td>100% Kashmir juni</td></tr>
+      <tr><td>Ishlab chiqarilgan</td><td>Italiya</td></tr>
+      <tr><td>O'lchamlar</td><td>S, M, L, XL, XXL</td></tr>
+      <tr><td>Ranglar</td><td>Qora, Jigarrang, Kulrang, Ko'k, Qo'ng'ir</td></tr>
+      <tr><td>Yuvish</td><td>Quruq tozalash tavsiya etiladi</td></tr>
+      <tr><td>Vazni</td><td>0.9 kg</td></tr>
+      <tr><td>Kafolat</td><td>1 yil</td></tr>
+    </table>
+  </div>
+
+  <div id="tab-reviews" class="tab-content">
+    <div class="reviews-header">
+      <div class="overall-rating">
+        <div class="big-score">4.9</div>
+        <div class="big-stars">★★★★★</div>
+        <div class="total-reviews">128 ta sharh</div>
+      </div>
+      <div class="rating-bars">
+        <div class="bar-row">
+          <span class="bar-label">5</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 82%"></div></div>
+          <span class="bar-pct">82%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">4</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 12%"></div></div>
+          <span class="bar-pct">12%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">3</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 4%"></div></div>
+          <span class="bar-pct">4%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 1%"></div></div>
+          <span class="bar-pct">1%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">1</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 1%"></div></div>
+          <span class="bar-pct">1%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="avatar">AJ</div>
+          <div>
+            <div class="reviewer-name">Akbar Jurayev</div>
+            <div class="review-date">15 Mart 2025</div>
+          </div>
+        </div>
+        <span class="review-stars">★★★★★</span>
+      </div>
+      <p class="review-text">Ajoyib palto! Matosi juda yumshoq va issiq. Ko'rinishi rasmda ko'rsatilganidan ham chiroyliroq. Tez yetkazib berildi. Albatta yana xarid qilaman.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="avatar" style="background: #E8F0E0; color: #3B6D11;">MR</div>
+          <div>
+            <div class="reviewer-name">Malika Rahimova</div>
+            <div class="review-date">2 Mart 2025</div>
+          </div>
+        </div>
+        <span class="review-stars">★★★★★</span>
+      </div>
+      <p class="review-text">Erimga sovg'a qildim, juda xursand bo'ldi. Sifat a'lo darajada, tikuvi mustahkam. O'lchami ham to'g'ri keldi.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="avatar" style="background: #EDE0F0; color: #533489;">SX</div>
+          <div>
+            <div class="reviewer-name">Sardor Xolmatov</div>
+            <div class="review-date">20 Fevral 2025</div>
+          </div>
+        </div>
+        <span class="review-stars">★★★★☆</span>
+      </div>
+      <p class="review-text">Palto juda zo'r, lekin yetkazib berish bir kun kechikdi. Umuman olganda, narxga yarasha sifat.</p>
+    </div>
+  </div>
+
+  <div id="tab-delivery" class="tab-content">
+    <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem;">
+      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem;">
+        <div style="font-size: 2rem; margin-bottom: 0.8rem;">🚀</div>
+        <div style="font-weight: 500; margin-bottom: 6px;">Tezkor yetkazish</div>
+        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.6;">1–2 ish kuni. Toshkent va viloyat markazlariga. Narxi: 25,000 so'm.</div>
+      </div>
+      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem;">
+        <div style="font-size: 2rem; margin-bottom: 0.8rem;">🚚</div>
+        <div style="font-weight: 500; margin-bottom: 6px;">Standart yetkazish</div>
+        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.6;">3–5 ish kuni. 300,000 so'mdan yuqori buyurtmalarga <strong>bepul</strong>.</div>
+      </div>
+      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem;">
+        <div style="font-size: 2rem; margin-bottom: 0.8rem;">🏪</div>
+        <div style="font-weight: 500; margin-bottom: 6px;">Do'kondan olish</div>
+        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.6;">Bizning barcha do'konlarimizdan bepul olib ketish mumkin.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- RELATED PRODUCTS -->
+<div class="related-section">
+  <h2 class="section-title">O'xshash <span>mahsulotlar</span></h2>
+  <div class="related-grid">
+    <a href="product_detail.html" class="rel-card">
+      <div class="rel-img" style="background: linear-gradient(135deg, #EDE0F0, #D4C0E0);">👗</div>
+      <div class="rel-info">
+        <div class="rel-name">Elegance Ko'ylak</div>
+        <div class="rel-price">245,000 so'm</div>
+      </div>
+    </a>
+    <a href="product_detail.html" class="rel-card">
+      <div class="rel-img" style="background: linear-gradient(135deg, #D8E8F0, #B8D0E0);">🧣</div>
+      <div class="rel-info">
+        <div class="rel-name">Cashmere Sharf</div>
+        <div class="rel-price">129,000 so'm</div>
+      </div>
+    </a>
+    <a href="product_detail.html" class="rel-card">
+      <div class="rel-img" style="background: linear-gradient(135deg, #E8F0E0, #C8D8B0);">🧢</div>
+      <div class="rel-info">
+        <div class="rel-name">Urban Kepka</div>
+        <div class="rel-price">48,000 so'm</div>
+      </div>
+    </a>
+    <a href="product_detail.html" class="rel-card">
+      <div class="rel-img" style="background: linear-gradient(135deg, #F0E8D8, #E0D0B8);">🧤</div>
+      <div class="rel-info">
+        <div class="rel-name">Issiq Qo'lqop</div>
+        <div class="rel-price">65,000 so'm</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<script>
+  let qty = 1;
+  function changeQty(d) {
+    qty = Math.max(1, qty + d);
+    document.getElementById('qty').textContent = qty;
+  }
+
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  document.querySelectorAll('.thumb').forEach((t, i) => {
+    t.addEventListener('click', function() {
+      document.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.color-opt').forEach(c => {
+    c.addEventListener('click', function() {
+      document.querySelectorAll('.color-opt').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.size-btn:not(.out)').forEach(s => {
+    s.addEventListener('click', function() {
+      document.querySelectorAll('.size-btn').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

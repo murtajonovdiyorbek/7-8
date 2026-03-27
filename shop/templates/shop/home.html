@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeShop — Zamonaviy Do'kon</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F4EF;
+    --dark: #1A1814;
+    --accent: #C8833B;
+    --accent-light: #F0D4B0;
+    --muted: #8A8279;
+    --white: #FFFFFF;
+    --border: #E8E2DA;
+    --card-bg: #FDFAF6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--dark); }
+  .nav-actions { display: flex; align-items: center; gap: 1rem; }
+  .btn-cart {
+    background: var(--dark);
+    color: var(--white);
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .btn-cart:hover { background: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    color: var(--dark);
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 400px;
+  }
+  .hero-btns { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--dark);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--dark);
+    border: 1.5px solid var(--border);
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--dark); }
+  .hero-visual {
+    background: linear-gradient(135deg, #E8DFD4 0%, #D4C5B0 100%);
+    border-radius: 24px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    top: -50px; right: -50px;
+    opacity: 0.5;
+  }
+  .hero-visual-inner {
+    text-align: center;
+    z-index: 1;
+  }
+  .hero-visual-inner .big-icon { font-size: 5rem; }
+  .hero-visual-inner p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .stat { border-left: 2px solid var(--accent); padding-left: 0.8rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  /* CATEGORIES */
+  .section { padding: 4rem 3rem; max-width: 1300px; margin: 0 auto; }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .section-title span { color: var(--accent); }
+  .see-all {
+    font-size: 0.85rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid var(--accent-light);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .see-all:hover { border-color: var(--accent); }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+  }
+  .cat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: var(--dark);
+    display: block;
+  }
+  .cat-card:hover {
+    border-color: var(--accent);
+    background: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(200,131,59,0.12);
+  }
+  .cat-card.active {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .cat-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .cat-name { font-weight: 500; font-size: 0.95rem; margin-bottom: 4px; }
+  .cat-count { font-size: 0.78rem; color: var(--muted); }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.45rem 1.1rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--dark);
+    color: var(--white);
+    border-color: var(--dark);
+  }
+  .filter-label { font-size: 0.85rem; color: var(--muted); margin-right: 0.3rem; }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: var(--dark);
+    display: block;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26,24,20,0.1);
+    border-color: transparent;
+  }
+  .product-img {
+    height: 220px;
+    background: linear-gradient(135deg, #EDE5DB, #D8CCB8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+  }
+  .product-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 50px;
+  }
+  .product-fav {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--white);
+    border: none;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s;
+  }
+  .product-fav:hover { transform: scale(1.1); }
+  .product-info { padding: 1.2rem; }
+  .product-cat { font-size: 0.72rem; color: var(--accent); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .product-name { font-weight: 500; font-size: 1rem; margin-bottom: 6px; line-height: 1.4; }
+  .product-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.5; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; }
+  .product-price .old { font-size: 0.8rem; color: var(--muted); text-decoration: line-through; font-family: 'DM Sans', sans-serif; font-weight: 400; margin-right: 6px; }
+  .btn-add {
+    background: var(--dark);
+    color: var(--white);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-add:hover { background: var(--accent); transform: scale(1.08); }
+
+  /* BANNER */
+  .banner {
+    margin: 2rem 3rem;
+    background: var(--dark);
+    border-radius: 24px;
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 2rem auto;
+  }
+  .banner-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .banner-text p { color: #8A8279; font-size: 0.9rem; }
+  .banner-cta {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .banner-cta:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: #8A8279;
+    padding: 3rem;
+    margin-top: 5rem;
+    text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  footer .footer-logo span { color: var(--accent); }
+  footer p { font-size: 0.82rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .product-card, .cat-card { animation: fadeUp 0.4s ease both; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html" class="nav-logo">Luxe<span>Shop</span></a>
+  <ul class="nav-links">
+    <li><a href="{% url 'home' %}" class="active">Asosiy</a></li>
+    <li><a href="#">Kategoriyalar</a></li>
+    <li><a href="#">Chegirmalar</a></li>
+    <li><a href="#">Biz haqimizda</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-cart">🛒 Savat (0)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <span class="hero-tag">✦ Yangi kolleksiya 2025</span>
+    <h1>Sifat va <em>uslub</em> bir joyda</h1>
+    <p>Eng yaxshi brendlardan tanlangan mahsulotlar. Tez yetkazib berish, oson qaytarish va maxsus chegirmalar.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Xarid qilish →</a>
+      <a href="#categories" class="btn-outline">Kategoriyalar</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">1,200+</div>
+        <div class="stat-label">Mahsulotlar</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Mijozlar</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Reyting</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <div class="big-icon">🛍️</div>
+      <p>Premium mahsulotlar</p>
+    </div>
+  </div>
+</div>
+
+<div class="categories-grid">
+
+  {% for category in categories %}
+    <a href="{% url 'category' category.id %}" class="cat-card">
+
+      <div class="cat-icon">📦</div>
+
+      <div class="cat-name">
+        {{ category.name }}
+      </div>
+
+      <div class="cat-count">
+        {{ category.products.count }} mahsulot
+      </div>
+
+    </a>
+  {% endfor %}
+
+</div>
+
+<!-- PRODUCTS -->
+<div class="section" id="products">
+  <div class="section-header">
+    <h2 class="section-title">Ommabop <span>mahsulotlar</span></h2>
+    <a href="#" class="see-all">Barchasi →</a>
+  </div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active">Hammasi</button>
+    <button class="filter-btn">Yangi</button>
+    <button class="filter-btn">Chegirma</button>
+    <button class="filter-btn">Mashhur</button>
+  </div>
+  <div class="products-grid">
+
+    <a href="product_detail.html?id=1" class="product-card">
+      <div class="product-img">
+        🧥
+        <span class="product-badge">Yangi</span>
+        <button class="product-fav">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Kiyimlar</div>
+        <div class="product-name">Premium Cashmere Palto</div>
+        <div class="product-desc">Yumshoq va issiq, klassik dizayn. Barcha fasllar uchun.</div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="old">850,000</span>680,000 so'm
+          </div>
+          <button class="btn-add" onclick="event.preventDefault()">+</button>
+        </div>
+      </div>
+    </a>
+
+    <a href="product_detail.html?id=2" class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #D8E8F0, #B8D0E0);">
+        📱
+        <button class="product-fav">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Elektronika</div>
+        <div class="product-name">SmartPhone Pro X</div>
+        <div class="product-desc">6.7" AMOLED, 108MP kamera, 5000mAh batareya.</div>
+        <div class="product-footer">
+          <div class="product-price">4,200,000 so'm</div>
+          <button class="btn-add" onclick="event.preventDefault()">+</button>
+        </div>
+      </div>
+    </a>
+
+    <a href="product_detail.html?id=3" class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #EDE0F0, #D4C0E0);">
+        💄
+        <span class="product-badge">-20%</span>
+        <button class="product-fav">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Go'zallik</div>
+        <div class="product-name">Luxury Parfüm Set</div>
+        <div class="product-desc">Frantsiya brendidan 3 xil xushbo'y atir to'plami.</div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="old">320,000</span>256,000 so'm
+          </div>
+          <button class="btn-add" onclick="event.preventDefault()">+</button>
+        </div>
+      </div>
+    </a>
+
+    <a href="product_detail.html?id=4" class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #E0F0E8, #C0E0D0);">
+        🏠
+        <button class="product-fav">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Uy uchun</div>
+        <div class="product-name">Dekor Poyabzal Javoni</div>
+        <div class="product-desc">Minimalist dizayn, 20 juft sig'adi, bambudan yasalgan.</div>
+        <div class="product-footer">
+          <div class="product-price">185,000 so'm</div>
+          <button class="btn-add" onclick="event.preventDefault()">+</button>
+        </div>
+      </div>
+    </a>
+
+    <a href="product_detail.html?id=5" class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #F0EAD8, #E0D4B8);">
+        ⌚
+        <span class="product-badge">Top</span>
+        <button class="product-fav">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Elektronika</div>
+        <div class="product-name">Smart Watch Elite</div>
+        <div class="product-desc">Salomatlik monitoringi, GPS, suv o'tkazmaydigan.</div>
+        <div class="product-footer">
+          <div class="product-price">1,890,000 so'm</div>
+          <button class="btn-add" onclick="event.preventDefault()">+</button>
+        </div>
+      </div>
+    </a>
+
+    <a href="product_detail.html?id=6" class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #F0D8D8, #E0C0C0);">
+        👟
+        <span class="product-badge">-15%</span>
+        <button class="product-fav">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Sport</div>
+        <div class="product-name">AirRun Pro Krossovka</div>
+        <div class="product-desc">Yengil, nafas oladigan material, maksimal qulaylik.</div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="old">420,000</span>357,000 so'm
+          </div>
+          <button class="btn-add" onclick="event.preventDefault()">+</button>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- BANNER -->
+<div class="section">
+  <div class="banner">
+    <div class="banner-text">
+      <h2>Birinchi buyurtmangizga 15% chegirma!</h2>
+      <p>LUXE15 promo kodini kiriting va tejab qoling</p>
+    </div>
+    <button class="banner-cta">Hozir xarid qiling →</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Luxe<span>Shop</span></div>
+  <p>© 2025 LuxeShop. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
