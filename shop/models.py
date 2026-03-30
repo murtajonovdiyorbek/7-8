@@ -27,8 +27,9 @@ class Order(models.Model):
     }
 
     created = models.DateTimeField(auto_now_add=True)
-    time_delivery = models.DateTimeField()
-    delivery = models.BooleanField(default=True)
+    time_delivery = models.DateTimeField(null=True, blank=True)
+    is_completed = models.BooleanField(default=False)
+    delivery = models.BooleanField(default=False)
 
 
 class OrderProduct(models.Model):
